@@ -2,6 +2,17 @@
 
 return [
 
+    'aliases' => [
+        'Hash' => Illuminate\Support\Facades\Hash::class,
+
+    // ...
+    'View' => Illuminate\Support\Facades\View::class,
+
+    'Auth' => Illuminate\Support\Facades\Auth::class,
+],
+
+
+
     /*
     |--------------------------------------------------------------------------
     | Application Name

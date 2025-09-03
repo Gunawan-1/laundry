@@ -135,6 +135,7 @@ return [
 
     'usermenu_enabled' => true,
     'usermenu_header' => false,
+    
     'usermenu_header_class' => 'bg-primary',
     'usermenu_image' => false,
     'usermenu_desc' => false,
@@ -299,12 +300,58 @@ return [
     */
 
     'menu' => [
-        [
-            'text' => 'Pelanggan',
-            'url' => 'pelanggan', // ini akan mengarah ke route 'pelanggan.index'
-            'icon' => 'fas fa-fw fa-users',
+    [
+        'text' => 'Dashboard',
+        'url'  => 'dashboard',
+        'icon' => 'fas fa-fw fa-home',
+    ],
+    [
+        'text' => 'Pelanggan',
+        'url'  => 'pelanggan',
+        'icon' => 'fas fa-users',
+    ],
+    [
+        'text' => 'Layanan',
+        'url'  => 'layanan',
+        'icon' => 'fas fa-concierge-bell',
+    ],
+    [
+        'text' => 'Transaksi',
+        'url'  => 'transaksi',
+        'icon' => 'fas fa-exchange-alt',
+    ],
+    [
+        'text' => 'Laporan',
+        'url'  => 'laporan',
+        'icon' => 'fas fa-file-alt',
+    ],
+
+    // Submenu Pengaturan
+    [
+        'text'    => 'Pengaturan',
+        'icon'    => 'fas fa-cog',
+        'submenu' => [
+            [
+                'text' => 'Profil Website',
+                 'url'  => 'pengaturan/profil', // ini sesuai dengan route yang kamu buat
+                 'icon' => 'fas fa-id-badge',
+            ],
+            [
+                'text' => 'Ganti Password',
+                'url'  => 'ubahpw', // pastikan route ini ada
+                'icon' => 'fas fa-key',
+            ],
+            [
+                'text' => 'Logout',
+                'url'  => 'logout', // route POST
+                'icon' => 'fas fa-sign-out-alt',
+                'method' => 'post', // supaya pakai POST method (important!)
+            ],
         ],
     ],
+],
+
+
 
     /*
     |--------------------------------------------------------------------------

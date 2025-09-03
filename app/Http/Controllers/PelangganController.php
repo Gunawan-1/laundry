@@ -12,7 +12,7 @@ class PelangganController extends Controller
      */
     public function index()
     {
-        $pelanggans = Pelanggan::latest()->paginate(10);
+        $pelanggans = Pelanggan::latest()->get();
         return view('pelanggan.index', compact('pelanggans'));
     }
 

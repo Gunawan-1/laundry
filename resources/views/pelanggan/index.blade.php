@@ -8,25 +8,23 @@
 
 @section('content')
     <div class="card">
-        <div class="card-header">
+        <div class="card-header d-flex justify-content-between align-items-center">
             <h3 class="card-title">Daftar Pelanggan</h3>
-            <div class="card-tools">
-                <a href="{{ route('pelanggan.create') }}" class="btn btn-primary">
-                    <i class="fas fa-plus"></i> Tambah Pelanggan
-                </a>
-            </div>
+            <a href="{{ route('pelanggan.create') }}" class="btn btn-primary">
+                <i class="fas fa-plus"></i> Tambah Pelanggan
+            </a>
         </div>
+
         <div class="card-body">
+            {{-- Alert jika berhasil --}}
             @if(session('success'))
                 <div class="alert alert-success alert-dismissible fade show" role="alert">
                     {{ session('success') }}
-                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                 </div>
             @endif
 
-            <table class="table table-bordered table-hover">
+            <table id="tabel-pelanggan" class="table table-bordered table-hover">
                 <thead>
                     <tr>
                         <th>No</th>
@@ -44,22 +42,32 @@
                             <td>{{ $pelanggan->alamat }}</td>
                             <td>{{ $pelanggan->nomor_telepon }}</td>
                             <td>
-                                <form onsubmit="return confirm('Apakah Anda Yakin ?');" action="{{ route('pelanggan.destroy', $pelanggan->id) }}" method="POST">
-                                    <a href="{{ route('pelanggan.edit', $pelanggan->id) }}" class="btn btn-sm btn-warning">
+                                <div class="d-flex gap-2">
+                                    {{-- Tombol Lihat --}}
+                                    <a href="{{ route('pelanggan.show', $pelanggan->id) }}" class="btn btn-sm btn-info" title="Lihat">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+
+                                    {{-- Tombol Edit --}}
+                                    <a href="{{ route('pelanggan.edit', $pelanggan->id) }}" class="btn btn-sm btn-warning" title="Edit">
                                         <i class="fas fa-edit"></i>
                                     </a>
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="btn btn-sm btn-danger">
-                                        <i class="fas fa-trash"></i>
-                                    </button>
-                                </form>
+
+                                    {{-- Tombol Hapus --}}
+                                    <form onsubmit="return confirm('Apakah Anda yakin ingin menghapus?');" action="{{ route('pelanggan.destroy', $pelanggan->id) }}" method="POST">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="btn btn-sm btn-danger" title="Hapus">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </form>
+                                </div>
                             </td>
                         </tr>
                     @empty
                         <tr>
                             <td colspan="5" class="text-center">
-                                <div class="alert alert-danger">
+                                <div class="alert alert-danger m-0">
                                     Data pelanggan belum tersedia.
                                 </div>
                             </td>
@@ -67,10 +75,24 @@
                     @endforelse
                 </tbody>
             </table>
-            
-            <div class="mt-3">
-                {{ $pelanggans->links() }}
-            </div>
         </div>
     </div>
 @stop
+
+@section('js')
+    {{-- jQuery --}}
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    {{-- DataTables Core + Bootstrap4 Theme --}}
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap4.min.js"></script>
+
+    {{-- DataTables Bootstrap CSS --}}
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap4.min.css">
+
+    <script>
+        $(document).ready(function () {
+            $('#tabel-pelanggan').DataTable();
+        });
+    </script>
+@endsection
